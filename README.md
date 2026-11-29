@@ -68,13 +68,13 @@ Copia `.env.example` a `.env` y completa los valores:
 
 ```env
 PORT=3001
-COUCHBASE_CONNECTION_STRING=couchbase://localhost
+COUCHBASE_CONNECTION_STRING=couchbase://couchbase
 COUCHBASE_USERNAME=Administrator
 COUCHBASE_PASSWORD=password
 COUCHBASE_BUCKET=users
 RSA_PRIVATE_KEY_PATH=./keys/private.pem
 RSA_PUBLIC_KEY_PATH=./keys/public.pem
-JWT_KID=mucard-2026-03
+JWT_KID=mucard-2026-swii
 GOOGLE_CLIENT_ID=your-google-client-id
 ```
 
