@@ -1,0 +1,23 @@
+services:
+  couchbase:
+    image: couchbase/server:7.6.4
+    ports:
+      - "8091-8096:8091-8096"
+      - "11210:11210"
+    volumes:
+      - couchbase-data:/opt/couchbase/var
+
+  identity:
+    build: .
+    ports:
+      - "3001:3001"
+    env_file:
+      - .env
+    volumes:
+      - ./keys:/app/keys:ro
+    restart: unless-stopped 
+    depends_on:
+      - couchbase
+
+volumes:
+  couchbase-data:
