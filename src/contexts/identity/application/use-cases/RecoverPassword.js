@@ -6,11 +6,11 @@ export class RecoverPassword {
     Object.assign(this, { userRepository, recoveryCodeRepository, passwordHasher, clock });
   }
 
-  async execute({ userId, codeId, newPassword }) {
-    const user = await this.userRepository.findById(userId);
+  async execute({ email, codeId, newPassword }) {
+    const user = await this.userRepository.findByEmail(email.trim().toLowerCase());
     if (!user) throw new UserNotFoundError();
 
-    const codes = await this.recoveryCodeRepository.findActiveByUserId(userId);
+    const codes = await this.recoveryCodeRepository.findActiveByUserId(user.userId);
     const code = codes.find(c => c.codeId === codeId);
     if (!code || !code.isValid(this.clock.now())) throw new InvalidRecoveryCodeError();
 

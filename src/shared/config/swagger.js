@@ -162,9 +162,9 @@ export const swaggerDocument = {
             'application/json': {
               schema: {
                 type: 'object',
-                required: ['userId', 'codeId', 'newPassword'],
+                required: ['email', 'codeId', 'newPassword'],
                 properties: {
-                  userId: { type: 'string', format: 'uuid', description: 'El ID del usuario' },
+                  email: { type: 'string', format: 'email', description: 'El correo del usuario' },
                   codeId: { type: 'string', description: 'El código de recuperación de 6 dígitos (ej. "123456")' },
                   newPassword: { type: 'string', minLength: 8, description: 'La nueva contraseña' },
                 },
