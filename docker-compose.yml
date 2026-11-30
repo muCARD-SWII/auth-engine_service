@@ -2,15 +2,19 @@ services:
   couchbase:
     image: couchbase/server:7.6.4
     ports:
-      - "8091-8096:8091-8096"
-      - "11210:11210"
+      - "127.0.0.1:8091-8096:8091-8096"
+      - "127.0.0.1:11210:11210"
     volumes:
       - couchbase-data:/opt/couchbase/var
 
   identity:
     build: .
     ports:
-      - "3001:3001"
+      - "127.0.0.1:3001:3001"
+    # mucard-net: el Game Engine valida el JWT contra http://identity:3001/.well-known/jwks.json
+    networks:
+      - default
+      - mucard-net
     env_file:
       - .env
     volumes:
@@ -21,3 +25,8 @@ services:
 
 volumes:
   couchbase-data:
+
+networks:
+  mucard-net:
+    external: true
+    name: mucard-net
