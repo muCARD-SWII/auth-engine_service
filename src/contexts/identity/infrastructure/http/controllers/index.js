@@ -32,7 +32,7 @@ export async function createControllers({ database, env }) {
     register: new RegisterUser({ userRepository, passwordHasher, tokenService, recoveryCodeRepository }),
     login: new LoginUser({ userRepository, passwordHasher, tokenService }),
     loginGoogle: new LoginWithGoogle({ userRepository, googleTokenValidator, tokenService }),
-    setPassword: new SetPassword({ userRepository, passwordHasher }),
+    setPassword: new SetPassword({ userRepository, passwordHasher, recoveryCodeRepository }),
     recover: new RecoverPassword({ userRepository, recoveryCodeRepository, passwordHasher, clock }),
     logout: new LogoutUser(),
     getProfile: new GetProfile({ userRepository }),
