@@ -1,3 +1,11 @@
+import {
+  authGoogleTotal,
+  authLoginFailure,
+  authLoginSuccess,
+  authRegisterTotal,
+} from '../../../../../shared/observability/metrics.js';
+import { InvalidCredentialsError } from '../../../domain/errors/DomainErrors.js';
+
 export class AuthController {
   constructor(useCases) {
     this.useCases = useCases;
@@ -6,21 +14,33 @@ export class AuthController {
   register(req, res, next) {
     this.useCases.register
       .execute(req.body)
-      .then(result => res.status(201).json(result))
+      .then((result) => {
+        authRegisterTotal.inc();
+        res.status(201).json(result);
+      })
       .catch(next);
   }
 
   login(req, res, next) {
     this.useCases.login
       .execute(req.body)
-      .then(result => res.json(result))
-      .catch(next);
+      .then((result) => {
+        authLoginSuccess.inc();
+        res.json(result);
+      })
+      .catch((err) => {
+        if (err instanceof InvalidCredentialsError) authLoginFailure.inc();
+        next(err);
+      });
   }
 
   google(req, res, next) {
     this.useCases.loginGoogle
       .execute(req.body)
-      .then(result => res.json(result))
+      .then((result) => {
+        authGoogleTotal.inc();
+        res.json(result);
+      })
       .catch(next);
   }
 
