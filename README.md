@@ -23,7 +23,7 @@ Este servicio es la **fuente de verdad de identidad** del sistema. Registra usua
 | `iss` | `mucard-identity` |
 | `aud` | `mucard-api` |
 | `sub` | `userId` (UUID v4) — identificador universal del jugador |
-| `kid` | `mucard-2026-swii` |
+| `kid` | Valor de `JWT_KID`. En `.env.example` es `mucard-2026-swii`; si la variable no existe, el código usa `mucard-2026-03` |
 | `alg` | RS256 |
 | `exp` | 1 hora desde emisión |
 
@@ -35,6 +35,19 @@ Este servicio es la **fuente de verdad de identidad** del sistema. Registra usua
 | `POST /auth/recover` | Historia "Recuperación de Contraseña" |
 | Coexistencia Google + password | Auto-link al hacer login con Google en cuenta existente |
 | Rate limiting | Defensa ante fuerza bruta en `/auth/login`, `/auth/register`, `/auth/recover` |
+
+## Métricas Prometheus
+
+`GET /metrics` expone las métricas por defecto de Node.js (memoria, CPU, event loop) y estos contadores de negocio:
+
+| Métrica | Se incrementa cuando |
+|---|---|
+| `auth_register_total` | Un registro se completa con éxito |
+| `auth_login_success_total` | Un login local se completa con éxito |
+| `auth_login_failure_total` | Un login local falla por credenciales inválidas |
+| `auth_google_total` | Un login o registro con Google se completa |
+
+Los contadores se incrementan en el adaptador HTTP (`AuthController`), no en los casos de uso. Este servicio no expone métricas HTTP por ruta (latencia o códigos de error); el Prometheus del stack de monitoreo está en el Game Engine.
 
 ## Lo que NO hace este servicio
 
